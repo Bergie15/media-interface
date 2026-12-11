@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e0d0c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Home Media">
+  <title>Home Media</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-180.png">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button class="icon-btn back" id="backBtn" aria-label="Back" hidden>
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <h1 id="pageTitle">Home</h1>
+      <button class="icon-btn" id="searchBtn" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+      </button>
+      <button class="icon-btn" id="menuBtn" aria-label="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="18.5" r="1.3"/></svg>
+      </button>
+    </header>
+
+    <main id="view" tabindex="-1"></main>
+
+    <div class="miniplayer" id="miniPlayer" hidden>
+      <div class="mp-progress"><div id="mpBar"></div></div>
+      <button class="mp-main" id="mpOpen">
+        <img id="mpArt" alt="">
+        <span class="mp-text"><b id="mpTitle"></b><small id="mpSub"></small></span>
+      </button>
+      <button class="icon-btn" id="mpPlay" aria-label="Play/pause"></button>
+      <button class="icon-btn" id="mpNext" aria-label="Next">
+        <svg viewBox="0 0 24 24" class="fill"><path d="M6 5l9 7-9 7zM17 5h2v14h-2z"/></svg>
+      </button>
+    </div>
+
+    <nav class="tabbar" id="tabbar">
+      <a href="#/" data-tab="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5V20h-5.5v-5h-5v5H4z"/></svg><span>Home</span></a>
+      <a href="#/videos" data-tab="videos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z" class="fill"/></svg><span>Watch</span></a>
+      <a href="#/music" data-tab="music"><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><span>Music</span></a>
+      <a href="#/photos" data-tab="photos"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="M4 18l5.5-5 4 3.5 3-2.5 3.5 3"/></svg><span>Photos</span></a>
+      <a href="#/files" data-tab="files"><svg viewBox="0 0 24 24"><path d="M3.5 7.5a2 2 0 012-2h4l2 2h7a2 2 0 012 2v8a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/></svg><span>Files</span></a>
+    </nav>
+  </div>
+
+  <!-- Full-screen "now playing" sheet -->
+  <section class="sheet" id="nowPlaying" hidden aria-label="Now playing">
+    <button class="icon-btn sheet-close" id="npClose" aria-label="Close">
+      <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    </button>
+    <img class="np-art" id="npArt" alt="">
+    <div class="np-meta"><h2 id="npTitle"></h2><p id="npSub"></p></div>
+    <input type="range" id="npSeek" min="0" max="1000" value="0" aria-label="Seek">
+    <div class="np-times"><span id="npCur">0:00</span><span id="npDur">0:00</span></div>
+    <div class="np-controls">
+      <button class="icon-btn" id="npShuffle" aria-label="Shuffle"><svg viewBox="0 0 24 24"><path d="M4 7h3.5c4 0 5 10 9 10H20M17 14l3 3-3 3M4 17h3.5c1.4 0 2.4-1.2 3.3-2.8M13.2 9.8C14.1 8.2 15.1 7 16.5 7H20M17 4l3 3-3 3"/></svg></button>
+      <button class="icon-btn" id="npPrev" aria-label="Previous"><svg viewBox="0 0 24 24" class="fill"><path d="M18 5l-9 7 9 7zM5 5h2v14H5z"/></svg></button>
+      <button class="icon-btn big" id="npPlay" aria-label="Play/pause"></button>
+      <button class="icon-btn" id="npNext" aria-label="Next"><svg viewBox="0 0 24 24" class="fill"><path d="M6 5l9 7-9 7zM17 5h2v14h-2z"/></svg></button>
+      <button class="icon-btn" id="npRepeat" aria-label="Repeat"><svg viewBox="0 0 24 24"><path d="M5 11V9a2 2 0 012-2h12l-3-3M19 13v2a2 2 0 01-2 2H5l3 3"/></svg></button>
+    </div>
+    <h3 class="np-qhead">Up next</h3>
+    <ol class="np-queue" id="npQueue"></ol>
+  </section>
+
+  <!-- Photo viewer -->
+  <section class="lightbox" id="lightbox" hidden aria-label="Photo viewer">
+    <div class="lb-track" id="lbTrack"></div>
+    <div class="lb-bar">
+      <button class="icon-btn" id="lbClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <span id="lbCaption"></span>
+      <a class="icon-btn" id="lbDownload" aria-label="Download" download><svg viewBox="0 0 24 24"><path d="M12 4v11m-5-5l5 5 5-5M5 20h14"/></svg></a>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

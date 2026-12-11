@@ -1,0 +1,11 @@
+{
+  "port": 8080,
+  "password": "change-me",
+  "libraries": [
+    { "name": "Movies",   "type": "video", "path": "/srv/media/movies" },
+    { "name": "TV Shows", "type": "video", "path": "/srv/media/tv" },
+    { "name": "Music",    "type": "audio", "path": "/srv/media/music" },
+    { "name": "Photos",   "type": "image", "path": "/srv/media/photos" }
+  ],
+  "rescanMinutes": 30
+}

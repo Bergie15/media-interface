@@ -1,0 +1,15 @@
+services:
+  home-media:
+    build: .
+    container_name: home-media
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      # config.json lives here (copy config.example.json and edit it)
+      - ./config:/config
+      # Mount your media read-only. Paths on the right must match config.json.
+      - /path/to/movies:/srv/media/movies:ro
+      - /path/to/tv:/srv/media/tv:ro
+      - /path/to/music:/srv/media/music:ro
+      - /path/to/photos:/srv/media/photos:ro
